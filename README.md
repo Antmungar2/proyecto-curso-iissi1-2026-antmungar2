@@ -1361,13 +1361,13 @@ Esta matriz recoge de forma independiente la correspondencia entre las restricci
 * **R10:** Entradas y salidas alternas respetando siempre el aforo máximo de la zona.
 * **R11:** Una única pulsera NFC activa simultáneamente por credencial.
 
-## 7. Modelo relacional en 3FN
+## 7. Modelo relacional
 
-A partir del modelo conceptual del apartado 5.1, los requisitos de información (`R.I.01`–`R.I.13`) y las asociaciones de la matriz de trazabilidad (`A01`–`A21`), se obtiene el siguiente esquema relacional normalizado en Tercera Forma Normal (3FN). Se emplean nombres de relación en plural, identificadores con sufijo `Id` y la notación `PK(...)`, `FK(...)/Relación` y `AK(...)`. No se incluyen atributos derivados ni tipos de datos.
+A partir del modelo conceptual del apartado 5.1, los requisitos de información (`R.I.01`–`R.I.13`) y las asociaciones de la matriz de trazabilidad (`A01`–`A21`), se obtiene el siguiente esquema relacional. Se emplean nombres de relación en plural, identificadores con sufijo `Id` y la notación `PK(...)`, `FK(...)/Relación` y `AK(...)`. Los atributos derivados del modelo conceptual no se materializan en las relaciones.
 
 ### Esquema de relaciones
 
-**Usuarios**(usuarioId, email, contraseñaHash, nombre, apellidos, documentoIdentidad, fechaNacimiento, teléfono, fechaAlta)<br>
+**Usuarios**(usuarioId, email, contrasenaHash, nombre, apellidos, documentoIdentidad, fechaNacimiento, telefono, fechaAlta)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;PK(usuarioId)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;AK(email)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;AK(documentoIdentidad)
@@ -1391,7 +1391,7 @@ A partir del modelo conceptual del apartado 5.1, los requisitos de información 
 **Escenarios**(escenarioId, zonaId, responsableId, nombre)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;PK(escenarioId)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;FK(zonaId)/Zonas<br>
-&nbsp;&nbsp;&nbsp;&nbsp;FK(responsableId)/Usuarios<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(responsableId)/Profesionales<br>
 &nbsp;&nbsp;&nbsp;&nbsp;AK(nombre)
 
 **Artistas**(artistaId, nombreArtistico, generoMusical, paisOrigen)<br>
@@ -1418,9 +1418,9 @@ A partir del modelo conceptual del apartado 5.1, los requisitos de información 
 &nbsp;&nbsp;&nbsp;&nbsp;PK(credencialId)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;FK(tipoCredencialId)/TiposCredencial<br>
 &nbsp;&nbsp;&nbsp;&nbsp;FK(titularId)/Usuarios<br>
-&nbsp;&nbsp;&nbsp;&nbsp;FK(compradorId)/Usuarios<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(compradorId)/Asistentes<br>
 &nbsp;&nbsp;&nbsp;&nbsp;FK(adultoResponsableId)/Usuarios<br>
-&nbsp;&nbsp;&nbsp;&nbsp;FK(tramitadorDevolucionId)/Usuarios<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(tramitadorDevolucionId)/Profesionales<br>
 &nbsp;&nbsp;&nbsp;&nbsp;AK(codigo)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;AK(nfcActual)
 
@@ -1428,7 +1428,7 @@ A partir del modelo conceptual del apartado 5.1, los requisitos de información 
 &nbsp;&nbsp;&nbsp;&nbsp;PK(puntoVentaId)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;FK(edicionId)/Ediciones<br>
 &nbsp;&nbsp;&nbsp;&nbsp;FK(zonaId)/Zonas<br>
-&nbsp;&nbsp;&nbsp;&nbsp;FK(responsableId)/Usuarios<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(responsableId)/Profesionales<br>
 &nbsp;&nbsp;&nbsp;&nbsp;AK(edicionId, nombre)
 
 **Productos**(productoId, puntoVentaId, nombre, categoria, precioActual, llevaAlcohol, stockDisponible, stockMinimo)<br>
@@ -1440,19 +1440,19 @@ A partir del modelo conceptual del apartado 5.1, los requisitos de información 
 &nbsp;&nbsp;&nbsp;&nbsp;PK(movimientoId)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;FK(credencialId)/Credenciales<br>
 &nbsp;&nbsp;&nbsp;&nbsp;FK(productoId)/Productos<br>
-&nbsp;&nbsp;&nbsp;&nbsp;FK(vendedorId)/Usuarios
+&nbsp;&nbsp;&nbsp;&nbsp;FK(vendedorId)/Profesionales
 
 **Accesos**(accesoId, credencialId, zonaId, fechaHora, tipoMovimiento, validadorId, resultado, motivoDenegacion)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;PK(accesoId)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;FK(credencialId)/Credenciales<br>
 &nbsp;&nbsp;&nbsp;&nbsp;FK(zonaId)/Zonas<br>
-&nbsp;&nbsp;&nbsp;&nbsp;FK(validadorId)/Usuarios
+&nbsp;&nbsp;&nbsp;&nbsp;FK(validadorId)/Profesionales
 
 **Incidencias**(incidenciaId, edicionId, fechaHora, zonaId, tipo, gravedad, descripcion, registradorId)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;PK(incidenciaId)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;FK(edicionId)/Ediciones<br>
 &nbsp;&nbsp;&nbsp;&nbsp;FK(zonaId)/Zonas<br>
-&nbsp;&nbsp;&nbsp;&nbsp;FK(registradorId)/Usuarios
+&nbsp;&nbsp;&nbsp;&nbsp;FK(registradorId)/Profesionales
 
 ### Verificación de la Tercera Forma Normal (3FN)
 
