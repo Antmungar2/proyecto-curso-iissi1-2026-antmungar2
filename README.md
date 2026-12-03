@@ -1454,19 +1454,9 @@ A partir del modelo conceptual del apartado 5.1, los requisitos de información 
 &nbsp;&nbsp;&nbsp;&nbsp;FK(zonaId)/Zonas<br>
 &nbsp;&nbsp;&nbsp;&nbsp;FK(registradorId)/Profesionales
 
-### Verificación de la Tercera Forma Normal (3FN)
-
-El esquema consta de 16 relaciones. Todas tienen una clave primaria simple; `Asistentes` y `Profesionales` comparten `usuarioId` como PK y como FK hacia `Usuarios`.
-
-**1FN:** Todos los atributos toman valores atómicos. La asociación muchos a muchos entre `Actuaciones` y `Artistas` se descompone en `ActuacionesArtistas`.
-
-**2FN:** Al ser simples las claves primarias, no existen dependencias parciales. Las claves alternativas compuestas no actúan como PK.
-
-**3FN:** No hay dependencias transitivas: los datos de edición, tipo de credencial y punto de venta permanecen en sus relaciones. Los atributos derivados `/ocupacionActual` y `/saldoActual` no se almacenan.
-
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
 
-La jerarquía `Usuario`–`Asistente`/`Profesional` es total y solapada. Se transforma con una relación por clase: `Usuarios` conserva los atributos comunes; `Asistentes` y `Profesionales` comparten `usuarioId` como PK y FK hacia `Usuarios`. El solapamiento se representa permitiendo filas en ambas subclases para un mismo usuario, y la participación total se controla mediante lógica de aplicación o triggers, ya que el esquema relacional no puede exigir por sí solo al menos una subclase. Los atributos propios de `Profesional` (`empresa` y `rolOperativo`) quedan en `Profesionales`.
+Se aplica la estrategia de una relación por cada clase de la jerarquía: `Usuarios`, `Asistentes` y `Profesionales`. Se selecciona porque evita duplicar los atributos comunes de los usuarios y permite representar el solapamiento mediante filas en ambas subclases, manteniendo en `Profesionales` sus atributos específicos.
 
 ### 8. Matriz de trazabilidad MC/SQL
 
