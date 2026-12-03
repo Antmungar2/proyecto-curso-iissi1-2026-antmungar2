@@ -1456,7 +1456,7 @@ A partir del modelo conceptual del apartado 5.1, los requisitos de información 
 
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
 
-Se aplica la estrategia de una relación por cada clase de la jerarquía: `Usuarios`, `Asistentes` y `Profesionales`. Se selecciona porque evita duplicar los atributos comunes de los usuarios y permite representar el solapamiento mediante filas en ambas subclases, manteniendo en `Profesionales` sus atributos específicos.
+Para la jerarquía de `Usuarios` (`Asistentes` y `Profesionales`) se ha aplicado la estrategia de **una relación para cada clase de la jerarquía**, utilizando `usuarioId` como clave primaria y clave ajena hacia `Usuarios` en ambas subclases. Se elige esta opción porque evita almacenar valores nulos en los atributos propios de los profesionales (`empresa` y `rolOperativo`), centraliza los datos comunes sin duplicarlos y permite definir claves ajenas precisas tanto hacia la superclase (`Usuarios`) como hacia cada subclase específica (`Asistentes` y `Profesionales`) según corresponda en cada asociación.
 
 ### 8. Matriz de trazabilidad MC/SQL
 
