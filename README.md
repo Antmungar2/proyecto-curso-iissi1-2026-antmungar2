@@ -1363,100 +1363,110 @@ Esta matriz recoge de forma independiente la correspondencia entre las restricci
 
 ## 7. Modelo relacional en 3FN
 
-- Relaciones obtenidas al aplicar la transformación del modelo conceptual.
-
-A partir del modelo conceptual del apartado 5.1, los requisitos de información (`R.I.01`–`R.I.13`) y las asociaciones de la matriz de trazabilidad (`A01`–`A21`), se obtiene el siguiente esquema relacional normalizado en Tercera Forma Normal (3FN). Se emplean nombres de relación en plural, claves primarias con sufijo `Id` y la notación `PK(...)`, `FK(...)/Relación` y `AK(...)`. No se incluyen atributos derivados ni tipos de datos.
+A partir del modelo conceptual del apartado 5.1, los requisitos de información (`R.I.01`–`R.I.13`) y las asociaciones de la matriz de trazabilidad (`A01`–`A21`), se obtiene el siguiente esquema relacional normalizado en Tercera Forma Normal (3FN). Se emplean nombres de relación en plural, identificadores con sufijo `Id` y la notación `PK(...)`, `FK(...)/Relación` y `AK(...)`. No se incluyen atributos derivados ni tipos de datos.
 
 ### Esquema de relaciones
 
-**Usuarios**(usuarioId, email, contraseñaHash, nombre, apellidos, documentoIdentidad, fechaNacimiento, teléfono, fechaAlta, esAsistente, esProfesional, empresa, rolOperativo)
-    PK(usuarioId)
-    AK(email)
-    AK(documentoIdentidad)
+**Usuarios**(usuarioId, email, contraseñaHash, nombre, apellidos, documentoIdentidad, fechaNacimiento, teléfono, fechaAlta)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(usuarioId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AK(email)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AK(documentoIdentidad)
 
-2. **Asistentes** (<u>*idUsuario*</u>)
-   - **PK:** `idUsuario`
-   - **FKs:** `idUsuario` → `Usuarios(idUsuario)`
+**Asistentes**(usuarioId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(usuarioId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(usuarioId)/Usuarios
 
-3. **Profesionales** (<u>*idUsuario*</u>, empresa, rolOperativo)
-   - **PK:** `idUsuario`
-   - **FKs:** `idUsuario` → `Usuarios(idUsuario)`
-   - **Nulos admitidos:** `rolOperativo`
+**Profesionales**(usuarioId, empresa, rolOperativo)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(usuarioId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(usuarioId)/Usuarios
 
-4. **Ediciones** (<u>idEdicion</u>, nombre, anio *(UQ)*, fechaInicio, fechaFin, aforoAutorizado)
-   - **PK:** `idEdicion`
-   - **Claves alternativas (UQ):** `anio`
+**Ediciones**(edicionId, nombre, anio, fechaInicio, fechaFin, aforoAutorizado)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(edicionId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AK(anio)
 
-5. **Zonas** (<u>idZona</u>, nombre *(UQ)*, tipo, aforoMaximo, ubicacion)
-   - **PK:** `idZona`
-   - **Claves alternativas (UQ):** `nombre`
+**Zonas**(zonaId, nombre, tipo, aforoMaximo, ubicacion)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(zonaId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AK(nombre)
 
-6. **Escenarios** (<u>idEscenario</u>, *zonaId*, *responsableId*, nombre *(UQ)*)
-   - **PK:** `idEscenario`
-   - **FKs:** `zonaId` → `Zonas(idZona)`; `responsableId` → `Usuarios(idUsuario)` (opcional)
-   - **Claves alternativas (UQ):** `nombre`
-   - **Nulos admitidos:** `responsableId`
+**Escenarios**(escenarioId, zonaId, responsableId, nombre)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(escenarioId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(zonaId)/Zonas<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(responsableId)/Usuarios<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AK(nombre)
 
-7. **Artistas** (<u>idArtista</u>, nombreArtistico *(UQ)*, generoMusical, paisOrigen)
-   - **PK:** `idArtista`
-   - **Claves alternativas (UQ):** `nombreArtistico`
+**Artistas**(artistaId, nombreArtistico, generoMusical, paisOrigen)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(artistaId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AK(nombreArtistico)
 
-8. **Actuaciones** (<u>idActuacion</u>, *escenarioId*, *edicionId*, fechaHoraInicio, fechaHoraFin, esCabezaCartel, estado)
-   - **PK:** `idActuacion`
-   - **FKs:** `escenarioId` → `Escenarios(idEscenario)`; `edicionId` → `Ediciones(idEdicion)`
+**Actuaciones**(actuacionId, escenarioId, edicionId, fechaHoraInicio, fechaHoraFin, esCabezaCartel, estado)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(actuacionId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(escenarioId)/Escenarios<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(edicionId)/Ediciones
 
-9. **ActuacionesArtistas** (<u>idActuacionArtista</u>, *actuacionId*, *artistaId*)
-   - **PK:** `idActuacionArtista`
-   - **FKs:** `actuacionId` → `Actuaciones(idActuacion)`; `artistaId` → `Artistas(idArtista)`
-   - **Claves alternativas (UQ):** (`actuacionId`, `artistaId`)
+**ActuacionesArtistas**(actuacionArtistaId, actuacionId, artistaId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(actuacionArtistaId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(actuacionId)/Actuaciones<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(artistaId)/Artistas<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AK(actuacionId, artistaId)
 
-10. **TiposCredencial** (<u>idTipoCredencial</u>, *edicionId*, nombre, destinatario, fechaValidez, perfilAcceso, precioActual, cupoMaximo)
-    - **PK:** `idTipoCredencial`
-    - **FKs:** `edicionId` → `Ediciones(idEdicion)`
-    - **Claves alternativas (UQ):** (`edicionId`, `nombre`)
-    - **Nulos admitidos:** `fechaValidez`
+**TiposCredencial**(tipoCredencialId, edicionId, nombre, destinatario, fechaValidez, perfilAcceso, precioActual, cupoMaximo)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(tipoCredencialId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(edicionId)/Ediciones<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AK(edicionId, nombre)
 
-11. **Credenciales** (<u>idCredencial</u>, codigo *(UQ)*, *tipoCredencialId*, *titularId*, *compradorId*, fechaHoraEmision, precioPagado, estado, fechaHoraPrimerCanje, *adultoResponsableId*, urlAutorizacionMenor, nfcActual *(UQ)*, estadoPulsera, fechaHoraAsignacionPulsera, fechaHoraBloqueoPulsera, fechaHoraSolicitudDevolucion, importeDevolucion, *tramitadorDevolucionId*, fechaHoraPagoDevolucion)
-    - **PK:** `idCredencial`
-    - **FKs:** `tipoCredencialId` → `TiposCredencial(idTipoCredencial)`; `titularId` → `Usuarios(idUsuario)`; `compradorId` → `Usuarios(idUsuario)` (opcional); `adultoResponsableId` → `Usuarios(idUsuario)` (opcional); `tramitadorDevolucionId` → `Usuarios(idUsuario)` (opcional)
-    - **Claves alternativas (UQ):** `codigo`, `nfcActual`
-    - **Nulos admitidos:** `compradorId`, `fechaHoraPrimerCanje`, `adultoResponsableId`, `urlAutorizacionMenor`, `nfcActual`, `estadoPulsera`, `fechaHoraAsignacionPulsera`, `fechaHoraBloqueoPulsera`, `fechaHoraSolicitudDevolucion`, `importeDevolucion`, `tramitadorDevolucionId`, `fechaHoraPagoDevolucion`
+**Credenciales**(credencialId, codigo, tipoCredencialId, titularId, compradorId, fechaHoraEmision, precioPagado, estado, fechaHoraPrimerCanje, adultoResponsableId, urlAutorizacionMenor, nfcActual, estadoPulsera, fechaHoraAsignacionPulsera, fechaHoraBloqueoPulsera, fechaHoraSolicitudDevolucion, importeDevolucion, tramitadorDevolucionId, fechaHoraPagoDevolucion)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(credencialId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(tipoCredencialId)/TiposCredencial<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(titularId)/Usuarios<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(compradorId)/Usuarios<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(adultoResponsableId)/Usuarios<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(tramitadorDevolucionId)/Usuarios<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AK(codigo)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AK(nfcActual)
 
-12. **PuntosVenta** (<u>idPuntoVenta</u>, *edicionId*, nombre, tipo, *zonaId*, *responsableId*)
-    - **PK:** `idPuntoVenta`
-    - **FKs:** `edicionId` → `Ediciones(idEdicion)`; `zonaId` → `Zonas(idZona)`; `responsableId` → `Usuarios(idUsuario)`
-    - **Claves alternativas (UQ):** (`edicionId`, `nombre`)
+**PuntosVenta**(puntoVentaId, edicionId, nombre, tipo, zonaId, responsableId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(puntoVentaId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(edicionId)/Ediciones<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(zonaId)/Zonas<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(responsableId)/Usuarios<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AK(edicionId, nombre)
 
-13. **Productos** (<u>idProducto</u>, *puntoVentaId*, nombre, categoria, precioActual, llevaAlcohol, stockDisponible, stockMinimo)
-    - **PK:** `idProducto`
-    - **FKs:** `puntoVentaId` → `PuntosVenta(idPuntoVenta)`
-    - **Claves alternativas (UQ):** (`puntoVentaId`, `nombre`)
+**Productos**(productoId, puntoVentaId, nombre, categoria, precioActual, llevaAlcohol, stockDisponible, stockMinimo)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(productoId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(puntoVentaId)/PuntosVenta<br>
+&nbsp;&nbsp;&nbsp;&nbsp;AK(puntoVentaId, nombre)
 
-14. **MovimientosSaldo** (<u>idMovimiento</u>, *credencialId*, fechaHora, tipoMovimiento, importe, canalRecarga, *productoId*, cantidad, precioUnitario, *vendedorId*)
-    - **PK:** `idMovimiento`
-    - **FKs:** `credencialId` → `Credenciales(idCredencial)`; `productoId` → `Productos(idProducto)` (opcional); `vendedorId` → `Usuarios(idUsuario)` (opcional)
-    - **Nulos admitidos:** `canalRecarga`; `productoId`, `cantidad`, `precioUnitario`, `vendedorId`
+**MovimientosSaldo**(movimientoId, credencialId, fechaHora, tipoMovimiento, importe, canalRecarga, productoId, cantidad, precioUnitario, vendedorId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(movimientoId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(credencialId)/Credenciales<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(productoId)/Productos<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(vendedorId)/Usuarios
 
-15. **Accesos** (<u>idAcceso</u>, *credencialId*, *zonaId*, fechaHora, tipoMovimiento, *validadorId*, resultado, motivoDenegacion)
-    - **PK:** `idAcceso`
-    - **FKs:** `credencialId` → `Credenciales(idCredencial)` (opcional); `zonaId` → `Zonas(idZona)`; `validadorId` → `Usuarios(idUsuario)`
-    - **Nulos admitidos:** `credencialId`; `motivoDenegacion`
+**Accesos**(accesoId, credencialId, zonaId, fechaHora, tipoMovimiento, validadorId, resultado, motivoDenegacion)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(accesoId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(credencialId)/Credenciales<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(zonaId)/Zonas<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(validadorId)/Usuarios
 
-16. **Incidencias** (<u>idIncidencia</u>, *edicionId*, fechaHora, *zonaId*, tipo, gravedad, descripcion, *registradorId*)
-    - **PK:** `idIncidencia`
-    - **FKs:** `edicionId` → `Ediciones(idEdicion)`; `zonaId` → `Zonas(idZona)`; `registradorId` → `Usuarios(idUsuario)`
+**Incidencias**(incidenciaId, edicionId, fechaHora, zonaId, tipo, gravedad, descripcion, registradorId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;PK(incidenciaId)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(edicionId)/Ediciones<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(zonaId)/Zonas<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FK(registradorId)/Usuarios
 
 ### Verificación de la Tercera Forma Normal (3FN)
 
-El esquema consta de 16 relaciones. Todas tienen una clave primaria simple; `Asistentes` y `Profesionales` comparten la PK de `Usuarios`.
+El esquema consta de 16 relaciones. Todas tienen una clave primaria simple; `Asistentes` y `Profesionales` comparten `usuarioId` como PK y como FK hacia `Usuarios`.
 
-- **1FN:** Todos los atributos toman valores atómicos. La asociación muchos a muchos entre `Actuaciones` y `Artistas` se descompone en `ActuacionesArtistas`.
-- **2FN:** Al ser simples las claves primarias, no existen dependencias parciales. Las claves alternativas (UQ) compuestas no actúan como PK.
-- **3FN:** No hay dependencias transitivas: los datos de edición, tipo de credencial y punto de venta permanecen en sus relaciones. Los atributos derivados `/ocupacionActual` y `/saldoActual` no se almacenan.
+**1FN:** Todos los atributos toman valores atómicos. La asociación muchos a muchos entre `Actuaciones` y `Artistas` se descompone en `ActuacionesArtistas`.
+
+**2FN:** Al ser simples las claves primarias, no existen dependencias parciales. Las claves alternativas compuestas no actúan como PK.
+
+**3FN:** No hay dependencias transitivas: los datos de edición, tipo de credencial y punto de venta permanecen en sus relaciones. Los atributos derivados `/ocupacionActual` y `/saldoActual` no se almacenan.
 
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
 
-La jerarquía `Usuario`–`Asistente`/`Profesional` es total y solapada. Se transforma con una relación por clase: `Usuarios` conserva los atributos comunes; `Asistentes` y `Profesionales` comparten `idUsuario` como PK y FK hacia `Usuarios`. El solapamiento se representa permitiendo filas en ambas subclases para un mismo usuario, y la participación total se controla mediante lógica de aplicación o triggers, ya que el esquema relacional no puede exigir por sí solo al menos una subclase. Los atributos propios de `Profesional` (`empresa` y `rolOperativo`) quedan en `Profesionales`.
+La jerarquía `Usuario`–`Asistente`/`Profesional` es total y solapada. Se transforma con una relación por clase: `Usuarios` conserva los atributos comunes; `Asistentes` y `Profesionales` comparten `usuarioId` como PK y FK hacia `Usuarios`. El solapamiento se representa permitiendo filas en ambas subclases para un mismo usuario, y la participación total se controla mediante lógica de aplicación o triggers, ya que el esquema relacional no puede exigir por sí solo al menos una subclase. Los atributos propios de `Profesional` (`empresa` y `rolOperativo`) quedan en `Profesionales`.
 
 ### 8. Matriz de trazabilidad MC/SQL
 
