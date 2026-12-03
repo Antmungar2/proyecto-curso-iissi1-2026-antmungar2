@@ -1470,18 +1470,25 @@ Relación entre las reglas de negocio del modelo conceptual y los mecanismos que
 | `chk_tipo_credencial_precio` |  | X |  |  |  |  |  |  |  |  |  |
 | `chk_tipo_credencial_cupo` |  | X |  |  |  |  |  |  |  |  |  |
 | `chk_tipo_credencial_perfil_publico` |  | X |  |  |  |  |  |  |  | X |  |
-| `chk_tipo_credencial_destinatario/perfil` |  | X |  |  |  |  |  |  |  | X |  |
+| `chk_tipo_credencial_destinatario` |  | X |  |  |  |  |  |  |  | X |  |
+| `chk_tipo_credencial_perfil` |  | X |  |  |  |  |  |  |  | X |  |
 | `chk_edicion_aforo` |  |  |  | X |  |  |  |  |  | X |  |
 | `chk_credencial_adulto_distinto` |  |  |  |  | X |  |  |  |  |  |  |
 | `chk_movimiento_coherencia` |  |  |  |  |  | X |  | X |  |  |  |
-| `chk_movimiento_tipo/canal` |  |  |  |  |  | X |  |  |  |  |  |
+| `chk_movimiento_tipo` |  |  |  |  |  | X |  |  |  |  |  |
+| `chk_movimiento_canal` |  |  |  |  |  | X |  |  |  |  |  |
 | `chk_producto_stock` |  |  |  |  |  |  |  | X |  |  |  |
 | `chk_credencial_coherencia_devolucion` |  |  |  |  |  | X |  |  | X |  |  |
-| `chk_acceso_tipo/resultado/motivo/desconocida` |  |  |  |  |  |  |  |  |  | X |  |
+| `chk_acceso_tipo` |  |  |  |  |  |  |  |  |  | X |  |
+| `chk_acceso_resultado` |  |  |  |  |  |  |  |  |  | X |  |
+| `chk_acceso_motivo` |  |  |  |  |  |  |  |  |  | X |  |
+| `chk_acceso_desconocida` |  |  |  |  |  |  |  |  |  | X |  |
 | `chk_zona_aforo` |  |  |  |  |  |  |  |  |  | X |  |
 | `uq_credencial_nfc` |  |  |  |  |  |  |  |  |  |  | X |
-| `chk_credencial_estado/estado_pulsera` |  |  |  |  |  |  |  |  |  |  | X |
-| `chk_credencial_coherencia_canje/pulsera` |  |  |  |  |  |  |  |  |  | X | X |
+| `chk_credencial_estado` |  |  |  |  |  |  |  |  |  |  | X |
+| `chk_credencial_estado_pulsera` |  |  |  |  |  |  |  |  |  |  | X |
+| `chk_credencial_coherencia_canje` |  |  |  |  |  |  |  |  |  | X | X |
+| `chk_credencial_coherencia_pulsera` |  |  |  |  |  |  |  |  |  | X | X |
 | `trg_rn01_actuacion_bi` | X |  |  |  |  |  |  |  |  |  |  |
 | `trg_rn02_credencial_bi` |  | X |  |  |  |  |  |  |  |  |  |
 | `trg_rn03_credencial_bi` |  |  | X |  |  |  |  |  |  |  |  |
