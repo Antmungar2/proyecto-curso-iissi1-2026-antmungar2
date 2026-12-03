@@ -1465,20 +1465,20 @@ Relación entre las reglas de negocio del modelo conceptual y los mecanismos que
 | Constraint / Trigger | R.N.01 | R.N.02 | R.N.03 | R.N.04 | R.N.05 | R.N.06 | R.N.07 | R.N.08 | R.N.09 | R.N.10 | R.N.11 |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | `chk_actuacion_duracion` | X |  |  |  |  |  |  |  |  |  |  |
-| `chk_actuacion_franja_horaria` | X |  |  |  |  |  |  |  |  |  |  |
+| `chk_actuacion_franja` | X |  |  |  |  |  |  |  |  |  |  |
 | `chk_actuacion_estado` | X |  |  |  |  |  |  |  |  |  |  |
-| `chk_tipo_credencial_precio` |  | X |  |  |  |  |  |  |  |  |  |
-| `chk_tipo_credencial_cupo` |  | X |  |  |  |  |  |  |  |  |  |
-| `chk_tipo_credencial_perfil_publico` |  | X |  |  |  |  |  |  |  | X |  |
-| `chk_tipo_credencial_destinatario` |  | X |  |  |  |  |  |  |  | X |  |
-| `chk_tipo_credencial_perfil` |  | X |  |  |  |  |  |  |  | X |  |
+| `chk_tipo_precio` |  | X |  |  |  |  |  |  |  |  |  |
+| `chk_tipo_cupo` |  | X |  |  |  |  |  |  |  |  |  |
+| `chk_tipo_perfil_publico` |  | X |  |  |  |  |  |  |  | X |  |
+| `chk_tipo_destinatario` |  | X |  |  |  |  |  |  |  | X |  |
+| `chk_tipo_perfil` |  | X |  |  |  |  |  |  |  | X |  |
 | `chk_edicion_aforo` |  |  |  | X |  |  |  |  |  | X |  |
 | `chk_credencial_adulto_distinto` |  |  |  |  | X |  |  |  |  |  |  |
 | `chk_movimiento_coherencia` |  |  |  |  |  | X |  | X |  |  |  |
 | `chk_movimiento_tipo` |  |  |  |  |  | X |  |  |  |  |  |
 | `chk_movimiento_canal` |  |  |  |  |  | X |  |  |  |  |  |
 | `chk_producto_stock` |  |  |  |  |  |  |  | X |  |  |  |
-| `chk_credencial_coherencia_devolucion` |  |  |  |  |  | X |  |  | X |  |  |
+| `chk_credencial_devolucion` |  |  |  |  |  | X |  |  | X |  |  |
 | `chk_acceso_tipo` |  |  |  |  |  |  |  |  |  | X |  |
 | `chk_acceso_resultado` |  |  |  |  |  |  |  |  |  | X |  |
 | `chk_acceso_motivo` |  |  |  |  |  |  |  |  |  | X |  |
@@ -1487,8 +1487,8 @@ Relación entre las reglas de negocio del modelo conceptual y los mecanismos que
 | `uq_credencial_nfc` |  |  |  |  |  |  |  |  |  |  | X |
 | `chk_credencial_estado` |  |  |  |  |  |  |  |  |  |  | X |
 | `chk_credencial_estado_pulsera` |  |  |  |  |  |  |  |  |  |  | X |
-| `chk_credencial_coherencia_canje` |  |  |  |  |  |  |  |  |  | X | X |
-| `chk_credencial_coherencia_pulsera` |  |  |  |  |  |  |  |  |  | X | X |
+| `chk_credencial_canje` |  |  |  |  |  |  |  |  |  | X | X |
+| `chk_credencial_pulsera` |  |  |  |  |  |  |  |  |  | X | X |
 | `trg_rn01_actuacion_bi` | X |  |  |  |  |  |  |  |  |  |  |
 | `trg_rn02_credencial_bi` |  | X |  |  |  |  |  |  |  |  |  |
 | `trg_rn03_credencial_bi` |  |  | X |  |  |  |  |  |  |  |  |
