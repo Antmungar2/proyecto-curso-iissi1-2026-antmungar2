@@ -1464,27 +1464,42 @@ Para su transformación al modelo relacional se evaluaron las tres alternativas 
   4. *Rendimiento y simplicidad en consultas:* Evita realizar múltiples operaciones `JOIN` entre `Usuario`, `Asistente` y `Profesional` en consultas frecuentes como `R.F.03`, `R.F.05`, `R.F.06` o `R.F.10`, contribuyendo al requisito no funcional de respuesta rápida (`R.N.F.03`).
 
 
-### 8. Matriz de trazabilidad MC/SQL (opcional):
+### 8. Matriz de trazabilidad MC/SQL
 
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
+Constraints declarativas extraídas del Script 1 de Pablo. Las filas de triggers quedan pendientes de Antonio.
 
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
+| Constraint / Trigger | R.N.01 | R.N.02 | R.N.03 | R.N.04 | R.N.05 | R.N.06 | R.N.07 | R.N.08 | R.N.09 | R.N.10 | R.N.11 |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| `chk_actuacion_duracion` | X |  |  |  |  |  |  |  |  |  |  |
+| `chk_actuacion_franja_horaria` | X |  |  |  |  |  |  |  |  |  |  |
+| `chk_actuacion_estado` | X |  |  |  |  |  |  |  |  |  |  |
+| `chk_tipo_credencial_precio` |  | X |  |  |  |  |  |  |  |  |  |
+| `chk_tipo_credencial_cupo` |  | X |  |  |  |  |  |  |  |  |  |
+| `chk_tipo_credencial_perfil_publico` |  | X |  |  |  |  |  |  |  | X |  |
+| `chk_tipo_credencial_destinatario/perfil` |  | X |  |  |  |  |  |  |  | X |  |
+| `chk_edicion_aforo` |  |  |  | X |  |  |  |  |  | X |  |
+| `chk_credencial_adulto_distinto` |  |  |  |  | X |  |  |  |  |  |  |
+| `chk_movimiento_coherencia` |  |  |  |  |  | X |  | X |  |  |  |
+| `chk_movimiento_tipo/canal` |  |  |  |  |  | X |  |  |  |  |  |
+| `chk_producto_stock` |  |  |  |  |  |  |  | X |  |  |  |
+| `chk_credencial_coherencia_devolucion` |  |  |  |  |  | X |  |  | X |  |  |
+| `chk_acceso_tipo/resultado/motivo/desconocida` |  |  |  |  |  |  |  |  |  | X |  |
+| `chk_zona_aforo` |  |  |  |  |  |  |  |  |  | X |  |
+| `uq_credencial_nfc` |  |  |  |  |  |  |  |  |  |  | X |
+| `chk_credencial_estado/estado_pulsera` |  |  |  |  |  |  |  |  |  |  | X |
+| `chk_credencial_coherencia_canje/pulsera` |  |  |  |  |  |  |  |  |  | X | X |
+| `Pendiente Antonio: trigger(s) R.N.01` | X |  |  |  |  |  |  |  |  |  |  |
+| `Pendiente Antonio: trigger(s) R.N.02` |  | X |  |  |  |  |  |  |  |  |  |
+| `Pendiente Antonio: trigger(s) R.N.03` |  |  | X |  |  |  |  |  |  |  |  |
+| `Pendiente Antonio: trigger(s) R.N.04` |  |  |  | X |  |  |  |  |  |  |  |
+| `Pendiente Antonio: trigger(s) R.N.05` |  |  |  |  | X |  |  |  |  |  |  |
+| `Pendiente Antonio: trigger(s) R.N.06` |  |  |  |  |  | X |  |  |  |  |  |
+| `Pendiente Antonio: trigger(s) R.N.07` |  |  |  |  |  |  | X |  |  |  |  |
+| `Pendiente Antonio: trigger(s) R.N.08` |  |  |  |  |  |  |  | X |  |  |  |
+| `Pendiente Antonio: trigger(s) R.N.09` |  |  |  |  |  |  |  |  | X |  |  |
+| `Pendiente Antonio: trigger(s) R.N.10` |  |  |  |  |  |  |  |  |  | X |  |
+| `Pendiente Antonio: trigger(s) R.N.11` |  |  |  |  |  |  |  |  |  |  | X |
 
-Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
 
 ## Referencias
