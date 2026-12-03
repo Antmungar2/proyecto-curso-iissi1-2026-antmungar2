@@ -1466,7 +1466,7 @@ Para su transformación al modelo relacional se evaluaron las tres alternativas 
 
 ### 8. Matriz de trazabilidad MC/SQL
 
-Constraints declarativas extraídas del Script 1 de Pablo. Las filas de triggers quedan pendientes de Antonio.
+Constraints declarativas del Script 1 de Pablo y triggers del Script 4 de Antonio.
 
 | Constraint / Trigger | R.N.01 | R.N.02 | R.N.03 | R.N.04 | R.N.05 | R.N.06 | R.N.07 | R.N.08 | R.N.09 | R.N.10 | R.N.11 |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -1488,17 +1488,17 @@ Constraints declarativas extraídas del Script 1 de Pablo. Las filas de triggers
 | `uq_credencial_nfc` |  |  |  |  |  |  |  |  |  |  | X |
 | `chk_credencial_estado/estado_pulsera` |  |  |  |  |  |  |  |  |  |  | X |
 | `chk_credencial_coherencia_canje/pulsera` |  |  |  |  |  |  |  |  |  | X | X |
-| `Pendiente Antonio: trigger(s) R.N.01` | X |  |  |  |  |  |  |  |  |  |  |
-| `Pendiente Antonio: trigger(s) R.N.02` |  | X |  |  |  |  |  |  |  |  |  |
-| `Pendiente Antonio: trigger(s) R.N.03` |  |  | X |  |  |  |  |  |  |  |  |
-| `Pendiente Antonio: trigger(s) R.N.04` |  |  |  | X |  |  |  |  |  |  |  |
-| `Pendiente Antonio: trigger(s) R.N.05` |  |  |  |  | X |  |  |  |  |  |  |
-| `Pendiente Antonio: trigger(s) R.N.06` |  |  |  |  |  | X |  |  |  |  |  |
-| `Pendiente Antonio: trigger(s) R.N.07` |  |  |  |  |  |  | X |  |  |  |  |
-| `Pendiente Antonio: trigger(s) R.N.08` |  |  |  |  |  |  |  | X |  |  |  |
-| `Pendiente Antonio: trigger(s) R.N.09` |  |  |  |  |  |  |  |  | X |  |  |
-| `Pendiente Antonio: trigger(s) R.N.10` |  |  |  |  |  |  |  |  |  | X |  |
-| `Pendiente Antonio: trigger(s) R.N.11` |  |  |  |  |  |  |  |  |  |  | X |
+| `trg_rn01_actuacion_bi` | X |  |  |  |  |  |  |  |  |  |  |
+| `trg_rn02_credencial_bi` |  | X |  |  |  |  |  |  |  |  |  |
+| `trg_rn03_credencial_bi` |  |  | X |  |  |  |  |  |  |  |  |
+| `trg_rn04_credencial_bi` |  |  |  | X |  |  |  |  |  |  |  |
+| `trg_rn05_credencial_bu` |  |  |  |  | X |  |  |  |  |  |  |
+| `trg_rn06_movimiento_saldo_bi` |  |  |  |  |  | X |  |  |  |  |  |
+| `trg_rn07_movimiento_saldo_bi` |  |  |  |  |  |  | X |  |  |  |  |
+| `trg_rn08_movimiento_saldo_bi` |  |  |  |  |  |  |  | X |  |  |  |
+| `trg_rn09_credencial_bu` |  |  |  |  |  |  |  |  | X |  |  |
+| `trg_rn10_acceso_bi` |  |  |  |  |  |  |  |  |  | X |  |
+| `trg_rn11_credencial_bu` |  |  |  |  |  |  |  |  |  |  | X |
 
 -- fin entregable 3 --
 
