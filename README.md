@@ -1460,7 +1460,7 @@ Para la jerarquía de `Usuarios` (`Asistentes` y `Profesionales`) se ha aplicado
 
 ### 8. Matriz de trazabilidad MC/SQL
 
-Constraints declarativas del Script 1 de Pablo y triggers del Script 4 de Antonio.
+Relación entre las reglas de negocio del modelo conceptual y los mecanismos que las garantizan en SQL: restricciones declarativas (Script 1) y disparadores (Script 4).
 
 | Constraint / Trigger | R.N.01 | R.N.02 | R.N.03 | R.N.04 | R.N.05 | R.N.06 | R.N.07 | R.N.08 | R.N.09 | R.N.10 | R.N.11 |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
