@@ -719,6 +719,7 @@ para no perder ventas ni accesos si falla el servidor.
 El siguiente diagrama integra en una única vista las entidades, relaciones y reglas principales del sistema Backstage para la gestión del festival Azahar Sound.
 
 ```mermaid
+%%{init: {'flowchart': {'nodeSpacing': 60, 'rankSpacing': 70}}}%%
 classDiagram
 direction LR
 accTitle: Modelo de clases de Backstage
@@ -821,14 +822,14 @@ PuntoVenta "1" -- "*" Producto : ofrece
 Credencial "1" *-- "*" MovimientoSaldo : acumula
 Producto "1" -- "*" MovimientoSaldo : se refiere a
 
-note for Usuario "Menor de 16: requiere adulto responsable<br/>Menor de 18: no puede comprar alcohol"
-note for Actuacion "Sin solapes en el mismo escenario<br/>Dentro de las fechas de la edición"
-note for Zona "La ocupación no supera el aforo máximo<br/>El acceso depende del perfil de la credencial"
-note for TipoCredencial "Precio y cupo coherentes<br/>El cupo no baja de credenciales no anuladas"
-note for Credencial "El saldo nunca es negativo<br/>Una sola pulsera activa por credencial"
-note for MovimientoSaldo "Importe = cantidad x precio unitario<br/>Recargas entre 5 € y 200 €"
-note for Producto "No se vende más cantidad que el stock<br/>Alcohol solo a mayores de 18"
-note for Acceso "Entradas y salidas alternas<br/>Respeta el aforo de la zona"
+note for Usuario "Menor de 16: requiere<br/>adulto responsable<br/>Menor de 18: no puede<br/>comprar alcohol"
+note for Actuacion "Sin solapes en el<br/>mismo escenario<br/>Dentro de las fechas<br/>de la edición"
+note for Zona "La ocupación no supera<br/>el aforo máximo<br/>El acceso depende del<br/>perfil de la credencial"
+note for TipoCredencial "Precio y cupo coherentes<br/>El cupo no baja de<br/>credenciales no anuladas"
+note for Credencial "El saldo nunca<br/>es negativo<br/>Una sola pulsera activa<br/>por credencial"
+note for MovimientoSaldo "Importe = cantidad x<br/>precio unitario<br/>Recargas entre 5 €<br/>y 200 €"
+note for Producto "No se vende más cantidad<br/>que el stock<br/>Alcohol solo a<br/>mayores de 18"
+note for Acceso "Entradas y salidas<br/>alternas<br/>Respeta el aforo<br/>de la zona"
 ```
 
 ### 5.2. Escenarios de prueba
